@@ -154,6 +154,8 @@ class TestConformance:
     def test_rejects_unsafe_table_name(self, pool: asyncpg.Pool) -> None:
         with pytest.raises(ValueError, match="must match"):
             PostgresSessionStore(pool=pool, table="bad; DROP TABLE x")
+        with pytest.raises(ValueError, match="must match"):
+            PostgresSessionStore(pool=pool, table="foo\n")
 
 
 # ---------------------------------------------------------------------------

@@ -83,7 +83,7 @@ if TYPE_CHECKING:
 #: Conservative identifier guard for the table name. The name is interpolated
 #: into DDL/DML (asyncpg cannot parameterize identifiers), so reject anything
 #: that isn't a plain ``[A-Za-z_][A-Za-z0-9_]*`` to rule out injection.
-_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\Z")
 
 
 @dataclass
@@ -125,7 +125,7 @@ class PostgresSessionStore(SessionStore):
             table = options.table
         if pool is None:
             raise ValueError("PostgresSessionStore requires 'pool'")
-        if not _IDENT_RE.match(table):
+        if not _IDENT_RE.fullmatch(table):
             raise ValueError(
                 f"table {table!r} must match [A-Za-z_][A-Za-z0-9_]* "
                 "(it is interpolated into SQL)"

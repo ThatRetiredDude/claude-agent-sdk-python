@@ -139,6 +139,8 @@ class TestHelpers:
         assert _validate_uuid("not-a-uuid") is None
         assert _validate_uuid("") is None
         assert _validate_uuid("550e8400-e29b-41d4-a716") is None
+        assert _validate_uuid("550e8400-e29b-41d4-a716-446655440000\n") is None
+        assert _validate_uuid("550e8400-e29b-41d4-a716-446655440000\r\n") is None
 
     def test_sanitize_path_basic(self):
         assert _sanitize_path("/Users/foo/my-project") == "-Users-foo-my-project"
